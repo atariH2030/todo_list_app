@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
-
-class Task {
-  String name;
-  bool isDone;
-
-  Task({required this.name, this.isDone = false});
-}
+// ETAPA 1: Importar o nosso modelo de dados do seu novo ficheiro.
+import '../models/task.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,6 +10,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // A classe 'Task' já não está definida aqui, mas a lista funciona porque a importámos.
   final List<Task> _tasks = [
     Task(name: 'Estudar Flutter', isDone: true),
     Task(name: 'Fazer o primeiro projeto'),
@@ -47,9 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _displayAddTaskDialog() async {
     return showDialog<void>(
       context: context,
-      // AQUI ESTÁ A CORREÇÃO:
-      barrierDismissible:
-          false, // O utilizador deve tocar num botão para fechar.
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Adicionar Nova Tarefa'),
